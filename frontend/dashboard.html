@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Expense Tracker</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="wordmark small">Expense Tracker</div>
+    <nav class="topnav">
+      <button class="nav-link is-active" data-view="home">Home</button>
+      <button class="nav-link" data-view="add">Add Expense</button>
+      <button class="nav-link" data-view="list">Expense List</button>
+    </nav>
+    <div class="topbar-right">
+      <span id="userGreeting" class="user-greeting"></span>
+      <button id="logoutBtn" class="btn btn-ghost">Log out</button>
+    </div>
+  </header>
+
+  <main class="app-main">
+
+    <!-- ===== HOME VIEW ===== -->
+    <section id="view-home" class="view is-active">
+      <div class="card welcome-card">
+        <h1 class="page-title">Welcome to your ledger</h1>
+        <p class="page-subtitle">Track what goes out, so nothing goes unnoticed.</p>
+
+        <div class="stat-row" id="statRow">
+          <div class="stat-ticket">
+            <span class="stat-label">Entries</span>
+            <span class="stat-value mono" id="statCount">–</span>
+          </div>
+          <div class="stat-ticket">
+            <span class="stat-label">Total spent</span>
+            <span class="stat-value mono" id="statTotal">–</span>
+          </div>
+        </div>
+
+        <div class="home-actions">
+          <button class="btn btn-primary" data-view="add">Add an expense</button>
+          <button class="btn btn-secondary" data-view="list">View expense list</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ADD EXPENSE VIEW ===== -->
+    <section id="view-add" class="view">
+      <div class="card form-card">
+        <h1 class="page-title" id="addFormTitle">Add new expense</h1>
+
+        <form id="expenseForm" novalidate>
+          <!-- hidden id field: empty = create, populated = editing an existing entry -->
+          <input type="hidden" id="expenseId" value="">
+
+          <div class="field">
+            <label for="expenseName">Expense name</label>
+            <input type="text" id="expenseName" name="expenseName" required>
+          </div>
+
+          <div class="field">
+            <label for="expenseAmount">Amount</label>
+            <input type="number" id="expenseAmount" name="expenseAmount" step="0.01" min="0" required>
+          </div>
+
+          <div class="field">
+            <label for="expenseDate">Date</label>
+            <input type="date" id="expenseDate" name="expenseDate" required>
+          </div>
+
+          <div class="field">
+            <label for="expenseDescription">Description</label>
+            <textarea id="expenseDescription" name="expenseDescription" rows="3"></textarea>
+          </div>
+
+          <p id="expenseFormError" class="form-error" hidden></p>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="expenseSubmitBtn">
+              <span class="btn-label">Add expense</span>
+            </button>
+            <button type="button" class="btn btn-ghost" id="cancelEditBtn" hidden>Cancel edit</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== EXPENSE LIST VIEW ===== -->
+    <section id="view-list" class="view">
+      <div class="card list-card">
+        <div class="list-header">
+          <h1 class="page-title">Expense list</h1>
+          <span class="list-total mono" id="listTotal">Total: –</span>
+        </div>
+
+        <div id="expenseListEmpty" class="empty-state" hidden>
+          <p>No expenses yet. Every ledger starts blank — add your first entry.</p>
+          <button class="btn btn-primary" data-view="add">Add an expense</button>
+        </div>
+
+        <ul id="expenseList" class="expense-list" aria-live="polite"></ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Row template for a single expense entry -->
+  <template id="expenseRowTemplate">
+    <li class="expense-row">
+      <div class="expense-stamp" aria-hidden="true"></div>
+      <div class="expense-main">
+        <p class="expense-name"></p>
+        <p class="expense-desc"></p>
+      </div>
+      <div class="expense-meta">
+        <span class="expense-date mono"></span>
+        <span class="expense-amount mono"></span>
+      </div>
+      <div class="expense-row-actions">
+        <button class="icon-btn edit-btn" type="button" aria-label="Edit expense">Edit</button>
+        <button class="icon-btn delete-btn" type="button" aria-label="Delete expense">Delete</button>
+      </div>
+    </li>
+  </template>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
